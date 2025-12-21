@@ -1,0 +1,32 @@
+{% extends 'bookstore/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Add Book - Readsy Bookstore{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white text-center">
+                    <h3 class="mb-0">Add New Book</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">Add Book</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'bookstore:books' %}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Books
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
